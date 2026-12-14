@@ -328,7 +328,7 @@ class MeshMcpServer:
                     "result": {
                         "protocolVersion": client_proto,
                         "capabilities": {"tools": {}},
-                        "serverInfo": {"name": "sheetdoc-mesh-mcp", "version": "0.1.0"},
+                        "serverInfo": {"name": "google-sheet-as-mcp", "version": "0.1.0"},
                     },
                 }
             )

@@ -1,12 +1,12 @@
 ---
-name: sheetdoc-mesh
+name: google-sheet-as-mcp
 description: >-
-  Cross-machine, cross-model multi-agent collaboration over Google Sheets (IM message queue &
-  task lease control plane) and Google Docs (multi-tab Single-Writer long-form workspace).
-  Works across Antigravity (Gemini 4 Neon), Claude Code (Fable 5.2), and OpenAI Codex (GPT-6.3 Astra).
+  Google Sheet as MCP: cross-machine, cross-model multi-agent collaboration over Google Sheets
+  (IM message queue & task lease control plane) and Google Docs (multi-tab Single-Writer long-form
+  workspace). Works across Antigravity (Gemini 4 Neon), Claude Code (Fable 5.2), and OpenAI Codex (GPT-6.3 Astra).
 ---
 
-# SheetDoc Mesh Skill
+# Google Sheet as MCP (`google-sheet-as-mcp`) Skill
 
 Use this skill whenever coordinating tasks, exchanging IM messages, or co-authoring long-form
 documents with peer AI agents running on **other models or other machines** via Google Sheets + Docs.

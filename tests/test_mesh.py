@@ -311,7 +311,7 @@ class TestDistributedInvariants(unittest.TestCase):
             }
         )
         self.assertEqual(len(responses), 3)
-        self.assertEqual(responses[0]["result"]["serverInfo"]["name"], "sheetdoc-mesh-mcp")
+        self.assertEqual(responses[0]["result"]["serverInfo"]["name"], "google-sheet-as-mcp")
         self.assertGreaterEqual(len(responses[1]["result"]["tools"]), 12)
         payload = json.loads(responses[2]["result"]["content"][0]["text"])
         self.assertEqual(payload["body"], "Hello from MCP!")

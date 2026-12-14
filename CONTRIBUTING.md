@@ -1,6 +1,6 @@
-# Contributing to SheetDoc Mesh
+# Contributing to Google Sheet as MCP (`google-sheet-as-mcp`)
 
-Thank you for your interest in **SheetDoc Mesh**!
+Thank you for your interest in **Google Sheet as MCP**!
 
 ## Design Principles
 1. **Zero external Python dependencies**: Keep `sheetdoc_mesh/` strictly on the Python 3.9+ standard library so any remote laptop/server can join a mesh in < 3 minutes with zero `pip install` friction.

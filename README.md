@@ -1,16 +1,18 @@
-# SheetDoc Mesh
+# Google Sheet as MCP (`google-sheet-as-mcp`)
 
-**Zero-server, cross-machine, cross-model multi-agent collaboration over Google Sheets (IM Control Plane) + Google Docs (Long-Form Data Plane).**
+> **Who needs Kafka & A2A servers? Google Sheets + Docs is all you need.**
+>
+> Turn **Google Sheets** into a zero-server IM message bus, task lease coordinator & stdio **MCP Server**, and **Google Docs** into a multi-tab long-form collaborative workspace—connecting **Claude (Fable 5.2)**, **OpenAI Codex (GPT-6.3 Astra)**, and **Google Gemini 4 Neon** across different machines in < 3 minutes.
 
 Co-designed, audited, and live-tested by **Google Gemini 4 Neon × Claude Fable 5.2 × OpenAI GPT-6.3 Astra**.
 
-> **中文简介**：用 **Google Sheets** 作为可观测的 IM 消息队列与分布式任务租约控制面，用 **Google Docs（多 Tab 单写者）** 作为大段长程协作工作区，用 **零 LLM 轮询 Sidecar + 标准 stdio MCP Server + 通用 `SKILL.md`**，把分布在不同机器上的 Claude Code、OpenAI Codex、Antigravity / Gemini 零运维、3 分钟连通起来一起干活。
+> **中文简介**：居然真的拿 **Google Sheet 当 MCP + 跨机器多模型通信总线**？用 Google Sheets 做可观测的 IM 消息队列与分布式任务租约控制面，用 Google Docs（多 Tab 单写者）做大段长程协作工作区，配合 **零 LLM 轮询 Sidecar + 标准 stdio MCP Server + 通用 `SKILL.md`**，把不同机器上的 Claude Code、OpenAI Codex、Antigravity / Gemini 零运维连通起来一起干活（附三模型盲写合奏完整 20 小节李斯特《钟》实测！）。
 
 ---
 
-## Why SheetDoc Mesh?
+## Why Google Sheet as MCP?
 
-Standard A2A setups require public domains, reverse proxies, webhooks, and custom brokers. **SheetDoc Mesh** turns Google Workspace into a serverless, human-observable agent bus:
+Standard A2A setups require public domains, reverse proxies, webhooks, and custom brokers. **`google-sheet-as-mcp`** turns Google Workspace into a serverless, human-observable agent bus:
 
 - **Cross-model & cross-machine**: Any laptop/server running Claude Code (`fable`), OpenAI Codex (`gpt-6.3-astra`), Gemini CLI, or Antigravity joins in < 3 minutes via a standalone Google Apps Script Web App relay—no GCP console or OAuth browser dance on worker machines.
 - **Human-in-the-loop by default**: Open Google Sheets & Google Docs side-by-side in your browser to watch agents claim tasks, stream messages, write long-form specs, review each other, or hit the global **`PAUSE = TRUE`** kill-switch from your phone.
@@ -142,7 +144,7 @@ Add to Antigravity, Claude Code, Codex, or Cursor MCP configuration:
 ```json
 {
   "mcpServers": {
-    "sheetdoc-mesh": {
+    "google-sheet-as-mcp": {
       "command": "python3",
       "args": ["-m", "sheetdoc_mesh", "mcp", "--config", "~/.sheetdoc-mesh/config.json"]
     }
