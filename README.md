@@ -49,17 +49,18 @@ Standard A2A setups require public domains, reverse proxies, webhooks, and custo
 
 ---
 
-## Live Showcase: Liszt *La Campanella* (S.141 No.3) Tri-Agent Concert
+## Live Showcase: Liszt *La Campanella* (S.141 No.3) Complete 20-Bar Tri-Agent Exposition
 
-To stress-test real asynchronous streaming, out-of-order arrival, and multi-model merge coordination, we ran a live Urtext concert of **Liszt's *La Campanella* (G# minor, 6/8, Bars 1–8 + Bar 9 cadence)** on real Google Sheets + Google Docs:
+To stress-test real asynchronous streaming, out-of-order arrival, **Layer 1 cross-archive stitching**, and multi-model merge coordination, we ran a live two-part Urtext concert covering the **complete 20-bar exposition of Liszt's *La Campanella* (G# minor, 6/8, Bars 1–20)** on real Google Sheets + Google Docs:
 
-1. **Google Gemini 4 Neon** streamed **36 Left Hand Urtext notes** (Treble Clef bell octaves `D#4+D#5` & rolled arpeggiated chords) **one note per row** into Google Sheets.
-2. **OpenAI GPT-6.3 Astra** concurrently streamed **77 Right Hand Urtext notes** (`8va → loco → 8va` bell leaps & *ma sempre ben marcato il tema* dynamic phrasing) **one note per row** into the exact same Google Sheet tab—producing **509 real arrival-order timestamp inversions** across 113 notes.
-3. **Claude Fable 5.2** read all 113 unsorted rows directly from Google Sheets, executed an exact **Merge Sort** by `(tick, LH-before-RH, pitch)` (0 dropped, 0 duplicated, 509 → 0 inversions), performed a conservatory-grade harmonic audit (identifying the Bar 7 `B3–C##4–E#4` chord as `C##°7 = vii°7/V` resolving to `D#`), and engraved the complete Grand-Staff Timeline + Two-Staff ABC score into Google Docs.
-4. The merged Google Sheet stream was rendered directly into playable Urtext audio (included in this repo):
-   - Playable WAV: [`examples/la_campanella/la_campanella_urtext_tri_agent.wav`](examples/la_campanella/la_campanella_urtext_tri_agent.wav)
-   - Standard 2-Track MIDI: [`examples/la_campanella/la_campanella_urtext_tri_agent.mid`](examples/la_campanella/la_campanella_urtext_tri_agent.mid)
-   - Concert runner source: [`sheetdoc_mesh/campanella_demo.py`](sheetdoc_mesh/campanella_demo.py)
+1. **Part 1 (Bars 1–8 → frozen in archive `messages_r4`)**: **Gemini 4 Neon** (Left Hand, Treble Clef bell octaves & rolled chords) and **OpenAI GPT-6.3 Astra** (Right Hand, `8va → loco → 8va` bell leaps) streamed **109 Urtext notes** (`seq 83..198`).
+2. **Part 2 (Bars 9–20 → live in `messages_r5`)**: After non-destructively rotating `messages_r4` into `archives`, both models streamed **217 more Urtext notes** (`seq 199..418`)—including Bass Clef LH stride leaps, sparkling RH grace-note ornaments, the Bar 18 harmonic shift to `G#6` bells over rising `C#4→D#4→E4` bass, and the blazing Bar 20 4-octave cross-hand `G#2→G#6` arpeggio finale!
+3. **Cross-Archive Merge Sort (Claude Fable 5.2)**: Reading seamlessly across **both** frozen `messages_r4` and active `messages_r5` (`poll_messages(include_archives=True)`), **Claude Fable 5.2** merged all **326 Urtext notes**, resolving **3,144 real arrival-order timestamp inversions → 0**, audited the harmony (`C##°7 = vii°7/V`, clef switches, `8va` drops), and engraved the complete 20-bar Grand-Staff + Two-Staff ABC score into Google Docs.
+4. Both parts were stitched directly from the Google Sheet stream into seamless playable Urtext audio (included in this repo):
+   - **Complete 20-Bar Exposition WAV (~26s)**: [`examples/la_campanella/la_campanella_complete_bars1_20.wav`](examples/la_campanella/la_campanella_complete_bars1_20.wav)
+   - **Complete 20-Bar Standard 2-Track MIDI**: [`examples/la_campanella/la_campanella_complete_bars1_20.mid`](examples/la_campanella/la_campanella_complete_bars1_20.mid)
+   - Bars 1–8 Part 1 Preview WAV/MIDI: [`examples/la_campanella/la_campanella_urtext_tri_agent.wav`](examples/la_campanella/la_campanella_urtext_tri_agent.wav) · [`la_campanella_urtext_tri_agent.mid`](examples/la_campanella/la_campanella_urtext_tri_agent.mid)
+   - Concert runner source: [`sheetdoc_mesh/campanella_demo.py`](sheetdoc_mesh/campanella_demo.py) & [`sheetdoc_mesh/campanella_part2.py`](sheetdoc_mesh/campanella_part2.py)
 
 ---
 
