@@ -1,0 +1,32 @@
+{
+  "federation_name": "my-multi-account-federation",
+  "default_shard": "primary",
+  "shards": {
+    "primary": {
+      "shard_id": "primary",
+      "google_account": "alice.primary@gmail.com",
+      "owner_label": "Primary Engineering Workspace",
+      "transport": "gas_relay",
+      "relay_url": "https://script.google.com/macros/s/REPLACE_SHARD_A_DEPLOYMENT/exec",
+      "agent_token": "REPLACE_TOKEN_SHARD_A",
+      "doc_id": "REPLACE_DOC_ID_A",
+      "allowed_doc_ids": ["REPLACE_DOC_ID_A"],
+      "topics": ["core", "infra", "default"],
+      "status": "ACTIVE",
+      "weight": 1
+    },
+    "partner-research": {
+      "shard_id": "partner-research",
+      "google_account": "bob.research@gmail.com",
+      "owner_label": "Partner Research Workspace",
+      "transport": "gas_relay",
+      "relay_url": "https://script.google.com/macros/s/REPLACE_SHARD_B_DEPLOYMENT/exec",
+      "agent_token": "REPLACE_TOKEN_SHARD_B",
+      "doc_id": "REPLACE_DOC_ID_B",
+      "allowed_doc_ids": ["REPLACE_DOC_ID_B"],
+      "topics": ["research", "papers", "ml"],
+      "status": "ACTIVE",
+      "weight": 1
+    }
+  }
+}

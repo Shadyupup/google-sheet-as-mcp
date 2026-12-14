@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sheetdoc-mesh"
+version = "0.1.0"
+description = "Cross-machine, cross-model multi-agent collaboration over Google Sheets (IM control plane) + Google Docs (long-form workspace)"
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = []
+
+[project.scripts]
+mesh = "sheetdoc_mesh.cli:main"
+sheetdoc-mesh = "sheetdoc_mesh.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["sheetdoc_mesh*"]

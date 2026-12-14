@@ -1,0 +1,35 @@
+# Local runtime state & credentials (NEVER commit!)
+.mesh-live/
+.sheetdoc-mesh.json
+.sheetdoc-federation.json
+.env
+.env.*
+*.secret
+*.key
+*.pem
+
+# Databases & temporary runtime outputs
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+*.lock
+concert_output/
+
+# Python artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+dist/
+build/
+.venv/
+venv/
+
+# OS & IDE files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
